@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_typography.dart';
 import 'core/theme/theme_controller.dart';
-import 'core/theme/theme_preview_screen.dart';
+import 'features/home/screens/home_screen.dart';
 
 void main() {
   LicenseRegistry.addLicense(() async* {
@@ -24,7 +24,7 @@ class QuizMateApp extends StatefulWidget {
 }
 
 class _QuizMateAppState extends State<QuizMateApp> {
-  final _themeController = ThemeController();
+  final _themeController = ThemeController(ThemeMode.light);
 
   @override
   void dispose() {
@@ -42,7 +42,7 @@ class _QuizMateAppState extends State<QuizMateApp> {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: ThemeScope.of(context).value,
-          home: const ThemePreviewScreen(),
+          home: const HomeScreen(),
         ),
       ),
     );
