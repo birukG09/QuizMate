@@ -1,30 +1,49 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:quizmate/core/theme/theme_controller.dart';
+import 'package:quizmate/features/home/screens/home_screen.dart';
 import 'package:quizmate/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('opens each main feature from the home screen', (tester) async {
+    await tester.pumpWidget(const QuizMateApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    Future<void> tapAndExpect(List<String> taps, String name) async {
+      for (final label in taps) {
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('$name is coming soon.'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+    }
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tapAndExpect(['Library'], 'Subjects');
+    await tapAndExpect(['Study', 'Flashcards'], 'Flashcards');
+    await tapAndExpect(['Study', 'Quizzes'], 'Quizzes');
+  });
+
+  testWidgets('switches between light and dark themes', (tester) async {
+    await tester.pumpWidget(const QuizMateApp());
+    BuildContext context() => tester.element(find.byType(HomeScreen));
+
+    for (final mode in [ThemeMode.dark, ThemeMode.light]) {
+      ThemeScope.of(context()).value = mode;
+      await tester.pumpAndSettle();
+      expect(Theme.of(context()).brightness.name, mode.name);
+    }
+  });
+
+  testWidgets('fits a small screen with large text', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+    await tester.pumpWidget(const QuizMateApp());
+
+    expect(tester.takeException(), isNull);
   });
 }
