@@ -20,8 +20,18 @@ void main() {
     }
 
     await tapAndExpect(['Library'], 'Subjects');
-    await tapAndExpect(['Study', 'Flashcards'], 'Flashcards');
-    await tapAndExpect(['Study', 'Quizzes'], 'Quizzes');
+    for (final entry in [
+      ('Flashcards', 'Cell biology'),
+      ('Quizzes', 'Cell biology basics'),
+    ]) {
+      await tester.tap(find.text('Study'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(entry.$1));
+      await tester.pumpAndSettle();
+      expect(find.text(entry.$2), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+    }
   });
 
   testWidgets('switches between light and dark themes', (tester) async {
