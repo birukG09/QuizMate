@@ -8,18 +8,11 @@ void main() {
   testWidgets('opens each main feature from the home screen', (tester) async {
     await tester.pumpWidget(const QuizMateApp());
 
-    Future<void> tapAndExpect(List<String> taps, String name) async {
-      for (final label in taps) {
-        await tester.tap(find.text(label));
-        await tester.pumpAndSettle();
-      }
-      expect(find.text('$name is coming soon.'), findsOneWidget);
-
-      await tester.tap(find.byType(BackButton));
-      await tester.pumpAndSettle();
-    }
-
-    await tapAndExpect(['Library'], 'Subjects');
+    await tester.tap(find.text('Library'));
+    await tester.pumpAndSettle();
+    expect(find.text('Biology'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
     for (final entry in [
       ('Flashcards', 'Cell biology'),
       ('Quizzes', 'Cell biology basics'),

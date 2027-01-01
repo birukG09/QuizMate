@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_dimensions.dart';
 import '../../flashcards/screens/flashcards_screen.dart';
 import '../../quizzes/screens/quizzes_screen.dart';
+import '../../subjects/screens/subjects_screen.dart';
 import '../data/home_sample_data.dart';
 import '../widgets/deck_tile.dart';
 import '../widgets/due_today_card.dart';
@@ -22,6 +23,7 @@ class HomeScreen extends StatelessWidget {
         builder: (_) => switch (title) {
           'Flashcards' => const FlashcardsScreen(),
           'Quizzes' => const QuizzesScreen(),
+          'Subjects' => const SubjectsScreen(),
           _ => ComingSoonScreen(title: title),
         },
       ),
