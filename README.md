@@ -15,3 +15,18 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Design system
+
+Screens should take their styling from the theme instead of hardcoding it.
+
+| Need | Use |
+| --- | --- |
+| Colors | `Theme.of(context).colorScheme` |
+| Correct-answer and highlight colors | `AppSemanticColors.of(context)` |
+| Text styles | `Theme.of(context).textTheme` |
+| Spacing, corner radii, sizes | `AppSpacing`, `AppRadius`, `AppSizes` in `core/constants/app_dimensions.dart` |
+| Buttons, cards, inputs | `AppButton`, `AppCard`, `AppTextField` in `shared/widgets/` |
+| Light, dark or system mode | `ThemeScope.of(context).value = ThemeMode.dark` |
+
+`ThemePreviewScreen` shows everything in one place.
